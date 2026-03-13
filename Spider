@@ -1,0 +1,114 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Hugo Spider Hub",
+   LoadingTitle = "Carregando...",
+   LoadingSubtitle = "Full Edition",
+   ConfigurationSaving = {Enabled = false}
+})
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local EspTab = Window:CreateTab("ESP Aranha", 4483362458)
+local TpTab = Window:CreateTab("Teleport Keys", 4483362458)
+
+------------------------------------------------
+-- FUNÇÃO ESP ARANHA
+------------------------------------------------
+
+local function espSpider()
+
+for _,v in pairs(workspace:GetDescendants()) do
+
+if v.Name:lower():find("spider") then
+
+local highlight = Instance.new("Highlight")
+highlight.Parent = v
+highlight.FillColor = Color3.fromRGB(255,0,0)
+highlight.OutlineColor = Color3.fromRGB(255,255,255)
+
+-- DISTÂNCIA
+spawn(function()
+while v.Parent do
+task.wait(1)
+
+local distance = math.floor(
+(player.Character.HumanoidRootPart.Position - v.Position).Magnitude
+)
+
+Rayfield:Notify({
+Title = "Aranha",
+Content = "Distância: "..distance,
+Duration = 1
+})
+
+-- ALERTA PERTO
+if distance < 40 then
+Rayfield:Notify({
+Title = "⚠ PERIGO",
+Content = "A aranha está perto!",
+Duration = 3
+})
+end
+
+end
+end)
+
+end
+
+end
+
+end
+
+------------------------------------------------
+-- BOTÃO ESP
+------------------------------------------------
+
+EspTab:CreateButton({
+Name = "Ativar ESP Aranha",
+Callback = function()
+espSpider()
+end
+})
+
+------------------------------------------------
+-- TELEPORT
+------------------------------------------------
+
+local function teleportToItem(name)
+
+for _,v in pairs(workspace:GetDescendants()) do
+
+if v.Name:lower():find(name) then
+
+if v:IsA("Part") or v:IsA("MeshPart") then
+
+player.Character.HumanoidRootPart.CFrame =
+v.CFrame + Vector3.new(0,3,0)
+
+end
+end
+end
+
+end
+
+------------------------------------------------
+-- BOTÕES CHAVES
+------------------------------------------------
+
+TpTab:CreateButton({Name="TP Red Key",Callback=function()teleportToItem("red")end})
+TpTab:CreateButton({Name="TP Blue Key",Callback=function()teleportToItem("blue")end})
+TpTab:CreateButton({Name="TP Green Key",Callback=function()teleportToItem("green")end})
+TpTab:CreateButton({Name="TP Yellow Key",Callback=function()teleportToItem("yellow")end})
+TpTab:CreateButton({Name="TP Orange Key",Callback=function()teleportToItem("orange")end})
+TpTab:CreateButton({Name="TP Purple Key",Callback=function()teleportToItem("purple")end})
+TpTab:CreateButton({Name="TP Rainbow Key",Callback=function()teleportToItem("rainbow")end})
+
+------------------------------------------------
+
+Rayfield:Notify({
+Title = "Hugo Spider Hub",
+Content = "Hub carregado!",
+Duration = 6
+})
